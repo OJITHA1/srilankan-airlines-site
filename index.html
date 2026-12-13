@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SriLankan Airlines — You're Our World</title>
+<meta name="description" content="Book flights, manage bookings, check in and explore the world with SriLankan Airlines, the national carrier of Sri Lanka.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= INTRO: plane flies right → left with sound ================= -->
+<div id="intro" role="dialog" aria-label="Welcome">
+  <canvas id="introSky"></canvas>
+  <div class="contrail" id="contrail"></div>
+  <div class="intro-plane" id="introPlane"></div>
+  <div class="intro-center" id="introCenter">
+    <div id="introBrand"></div>
+    <h2>Welcome aboard. The island awaits.</h2>
+    <button class="board-btn" id="boardBtn">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+      Begin your journey
+    </button>
+  </div>
+  <div class="intro-title" id="introTitle"><b>SriLankan</b><span>You're our world</span></div>
+  <button class="skip" id="skipIntro">Skip intro →</button>
+</div>
+
+<!-- ================= Utility bar ================= -->
+<div class="utility">
+  <div class="wrap">
+    <a href="#alerts" class="alert-pill"><i></i>Travel alert: beware of fake SriLankan mobile apps</a>
+    <nav>
+      <a href="#help">Help</a><a href="#help">24 Hour Contact Center</a><a href="#help">FAQs</a>
+      <a href="#" aria-label="Language">🌐 EN · LKR</a><a href="#" id="loginLink">Log in</a>
+    </nav>
+  </div>
+</div>
+
+<!-- ================= Header / mega menu ================= -->
+<header class="main" id="hdr">
+  <div class="wrap">
+    <div id="hdrBrand"></div>
+    <ul class="menu" id="menu">
+      <li><button>Plan &amp; Book <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="mega c3">
+          <div><h6>Book</h6><a href="#book">Book a Flight</a><a href="#book" data-tab="manage">Manage My Booking</a><a href="#routes">Flight Routes</a><a href="#book" data-tab="schedule">Flight Schedule</a><a href="#book" data-tab="status">Flight Status</a><a href="#offers">Latest Offers</a><a href="#">Rail and Fly</a><a href="#">Why book on srilankan.com</a></div>
+          <div><h6>Value Added Services</h6><a href="#vas">Pre-Order your DutyFree</a><a href="#vas">Neighbour Free Seats</a><a href="#vas">Bid for a Business Class Seat</a><a href="#vas">Extra Legroom Seats</a><a href="#vas">Pre-Paid Extra Baggage</a><a href="seats.html">Advanced Seat Reservation</a><a href="#vas">Serendib Delights (meal pre-order)</a><a href="#vas">Celebrate Special Moments On-board</a><a href="#vas">Travel Insurance</a></div>
+          <div><h6>Payment &amp; Check-in</h6><a href="#">Online &amp; Offline Payment Options</a><a href="#">Pay in Cash</a><a href="#">Hold Your Booking</a><a href="#book" data-tab="voucher">Redeem Travel Voucher</a><a href="#">Refunds within 24 hours</a><a href="#">Refunds beyond 24 hours</a><a href="#book" data-tab="checkin">Online / Mobile Check-in</a><a href="#">Self Check-in Kiosk &amp; Bag Drop</a></div>
+        </div></li>
+      <li><button>Travel Information <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="mega c3">
+          <div><h6>Baggage</h6><a href="#info">Baggage Allowance</a><a href="#info">Additional Baggage</a></div>
+          <div><h6>Special Assistance</h6><a href="#info">Special Medical Requirements</a><a href="#info">Medical Information Form (MEDIF)</a><a href="#info">Travelling with Children</a></div>
+          <div><h6>General</h6><a href="#info">Visa &amp; Passport Requirements</a><a href="#info">Transit Accommodation</a><a href="#info">Large Area Flight Delay Plan</a><a href="#info">Travel Alerts &amp; Updates</a></div>
+        </div></li>
+      <li><button>Experience <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="mega c2">
+          <div><h6>On the ground</h6><a href="#experience">Serenediva Colombo Transit</a><a href="#experience">Give Us Your Feedback</a><a href="#">Itinerary Request</a></div>
+          <div><h6>In the air</h6><a href="#experience">Economy Class</a><a href="#experience">Business Class</a><a href="#experience">Inflight Connectivity</a><a href="#experience">Taste of Sri Lanka</a><a href="#experience">Entertainment</a><a href="#experience">Inflight Meals</a></div>
+        </div></li>
+      <li><a href="#flysmiles">FlySmiLes</a></li>
+      <li><a href="#holidays">Holidays</a></li>
+    </ul>
+    <div class="nav-cta">
+      <button class="btn btn-ghost" onclick="location.href='#book'">Manage booking</button>
+      <a class="btn btn-primary" href="#book">Book a flight</a>
+      <button class="burger" id="burger" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= Hero ================= -->
+<section class="hero" id="top">
+  <canvas id="sky"></canvas>
+  <div class="sun"></div>
+  <div class="hero-plane" id="heroPlane"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">✦ National carrier of Sri Lanka · Since 1979</span>
+    <h1>Fly the island's <em>warm welcome</em> to the world.</h1>
+    <p class="lead">Book flights to 100+ destinations through our network and partners, choose your exact seat in 3D, and arrive the SriLankan way.</p>
+  </div>
+</section>
+
+<!-- ================= Booking widget ================= -->
+<div class="wrap booker" id="book">
+  <div class="booker-card">
+    <div class="b-tabs" role="tablist">
+      <button class="active" data-pane="flight"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>Book a Trip</button>
+      <button data-pane="manage">Manage Booking</button>
+      <button data-pane="checkin">Check-in</button>
+      <button data-pane="status">Flight Status</button>
+      <button data-pane="hotel">Flight + Hotel</button>
+      <button data-pane="voucher">Redeem Voucher</button>
+    </div>
+    <div class="b-body">
+      <!-- Book a trip -->
+      <form class="b-pane active" data-pane="flight" id="searchForm">
+        <div class="trip-type" id="tripType">
+          <button type="button" class="chip active" data-trip="return">Round Trip</button>
+          <button type="button" class="chip" data-trip="oneway">One Way</button>
+          <button type="button" class="chip" data-trip="multi">Multi City</button>
+          <button type="button" class="chip" id="flexChip">± 3 Flexible Dates</button>
+        </div>
+        <div class="b-grid">
+          <div class="field"><label for="from">From</label><input id="from" value="Colombo (CMB)" autocomplete="off"><span class="sub" id="fromSub">Bandaranaike Intl, Sri Lanka</span><div class="ac-list" id="fromList"></div></div>
+          <button type="button" class="swap" id="swap" aria-label="Swap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></button>
+          <div class="field"><label for="to">To</label><input id="to" value="London (LHR)" autocomplete="off"><span class="sub" id="toSub">Heathrow, United Kingdom</span><div class="ac-list" id="toList"></div></div>
+          <div class="field date"><label for="dep">Departure</label><input type="date" id="dep"></div>
+          <div class="field date" id="retField"><label for="ret">Return</label><input type="date" id="ret"></div>
+          <div class="field pax"><label for="pax">Passengers · Class</label>
+            <select id="pax"><option value="1">1 Adult</option><option value="2" selected>2 Adults</option><option value="3">3 Adults</option><option value="4">4 Adults</option><option value="5">5 Adults</option><option value="6">6 Adults</option></select>
+            <select id="cabin" style="font-size:13px;font-weight:600;color:var(--muted)"><option>Economy</option><option>Business</option></select></div>
+          <button class="btn btn-primary" type="submit">Search flights <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <div class="b-foot">
+          <label><input type="checkbox"> Book with FlySmiLes miles</label>
+          <span>Fares shown were collected within the last 48 hours and may change at time of booking.</span>
+        </div>
+      </form>
+      <!-- Manage -->
+      <form class="b-pane" data-pane="manage" onsubmit="event.preventDefault();toast('Retrieving booking…')">
+        <div class="form-row">
+          <div class="field"><label>Last name</label><input required placeholder="e.g. Perera"></div>
+          <div class="field"><label>Booking reference / Ticket number</label><input required placeholder="6-character PNR or 13-digit ticket"></div>
+          <button class="btn btn-primary">Manage</button>
+          <a class="btn btn-ghost" href="seats.html?manage=1">Change seat in 3D</a>
+        </div>
+      </form>
+      <!-- Check-in -->
+      <form class="b-pane" data-pane="checkin" onsubmit="event.preventDefault();toast('Online check-in opens 48 h before departure')">
+        <div class="form-row">
+          <div class="field"><label>Last name</label><input required placeholder="e.g. Fernando"></div>
+          <div class="field"><label>Booking reference / Ticket number</label><input required></div>
+          <button class="btn btn-primary">Check-in</button>
+          <span class="b-foot" style="margin:0">Online / mobile check-in · Self kiosk &amp; bag drop at CMB</span>
+        </div>
+      </form>
+      <!-- Status -->
+      <form class="b-pane" data-pane="status" id="statusForm">
+        <div class="form-row">
+          <div class="field"><label>Flight number</label><input id="fno" placeholder="UL 503" value="UL 503"></div>
+          <div class="field"><label>Date</label><input type="date" id="fdate"></div>
+          <button class="btn btn-primary">Check status</button>
+          <span></span>
+        </div>
+        <div id="statusOut" style="margin-top:16px"></div>
+      </form>
+      <!-- Hotel -->
+      <form class="b-pane" data-pane="hotel" onsubmit="event.preventDefault();toast('Redirecting to SriLankan Holidays…')">
+        <div class="form-row">
+          <div class="field"><label>Destination</label><input placeholder="Maldives, Bangkok, Dubai…"></div>
+          <div class="field"><label>Check-in · Nights</label><input type="date"></div>
+          <button class="btn btn-primary">Find packages</button><span></span>
+        </div>
+      </form>
+      <!-- Voucher -->
+      <form class="b-pane" data-pane="voucher" onsubmit="event.preventDefault();toast('Voucher validated — continue to search flights')">
+        <div class="form-row">
+          <div class="field"><label>Voucher number</label><input required></div>
+          <div class="field"><label>Last name</label><input required></div>
+          <button class="btn btn-primary">Redeem</button><span></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="quick">
+    <a href="seats.html"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v7h5a2 2 0 0 1 2 2v3M5 18h15M7 22v-4M18 22v-4"/></svg></span>3D Seat Selection</a>
+    <a href="#vas"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="7" width="12" height="14" rx="2"/><path d="M9 7V4h6v3"/></svg></span>Extra Baggage</a>
+    <a href="#vas"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11h18M5 11a7 7 0 0 1 14 0M12 4V2M4 15h16l-2 5H6z"/></svg></span>Serendib Delights</a>
+    <a href="#vas"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6z"/></svg></span>Travel Insurance</a>
+    <a href="#vas"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span>Upgrade Bid</a>
+    <a href="#holidays"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></span>Flight + Hotel</a>
+  </div>
+</div>
+
+<!-- ================= Destinations ================= -->
+<section class="block" id="routes">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="kicker">Favourite destinations</span><h2>Where will Colombo<br>take you next?</h2></div>
+      <p>Direct flights from Bandaranaike International to Asia, the Middle East, Europe and Australia — all connecting through our Colombo hub.</p>
+    </div>
+    <div class="dest-grid" id="destGrid"></div>
+  </div>
+</section>
+
+<!-- ================= 3D seat promo ================= -->
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="seat-promo rv">
+      <div>
+        <span class="kicker">New · Seat selection in 3D</span>
+        <h2>See the whole aircraft. Pick your exact seat.</h2>
+        <p>Lift the roof off our Airbus A330-300 and explore every row of Business and Economy. Tap any seat to book it — and preview the actual view from your window before you fly.</p>
+        <ul>
+          <li><span>✓</span>Full roofless 3D cabin — orbit, zoom, inspect</li>
+          <li><span>✓</span>Live availability, extra legroom &amp; neighbour-free options</li>
+          <li><span>✓</span>Window-seat view preview — wing, clouds, sunrise</li>
+          <li><span>✓</span>Sit-in-seat first-person look-around</li>
+        </ul>
+        <a href="seats.html" class="btn btn-gold">Try 3D seat selection →</a>
+      </div>
+      <div class="mini-cabin" id="miniCabin"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Latest offers ================= -->
+<section class="block" id="offers" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="kicker">SriLankan Airlines latest offers</span><h2>Deals worth taking off for</h2></div>
+      <div class="rail-ctrl"><button data-rail="-1" aria-label="Previous">←</button><button data-rail="1" aria-label="Next">→</button></div>
+    </div>
+    <div class="rail" id="offerRail"></div>
+  </div>
+</section>
+
+<!-- ================= Value added services ================= -->
+<section class="block" id="vas" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="kicker">Value added services</span><h2>Make the journey yours</h2></div>
+      <p>Value-added services designed to make your journey more comfortable, from the moment you book.</p>
+    </div>
+    <div class="rail" id="vasRail"></div>
+  </div>
+</section>
+
+<!-- ================= Stats ================= -->
+<div class="band">
+  <div class="wrap">
+    <div class="stat rv"><b data-count="40">0</b><span>Years connecting Sri Lanka to the world</span></div>
+    <div class="stat rv"><b data-count="297">0</b><span>Seats on our flagship A330-300</span></div>
+    <div class="stat rv"><b data-count="24">0</b><span>Hour contact center, every day</span></div>
+    <div class="stat rv"><b data-count="1">0</b><span>oneworld alliance — global connections</span></div>
+  </div>
+</div>
+
+<!-- ================= Experience ================= -->
+<section class="block" id="experience">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="kicker">Enhance your SriLankan experience</span><h2>Island hospitality, at 38,000 feet</h2></div>
+    </div>
+    <div class="exp-grid">
+      <div class="exp feature rv"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18V9a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v9M2 18h20"/></svg></span><div><h4>Business Class</h4><p>Fully-flat beds in a 1-2-1 layout with direct aisle access on the A330-300, curated Sri Lankan dining and priority everything.</p></div></div>
+      <div class="exp rv"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18V6h6v7h5v5M5 18h15"/></svg></span><div><h4>Economy Class</h4><p>Ergonomic recliners with 31–32" pitch, personal screens and a warm welcome.</p></div></div>
+      <div class="exp rv"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></svg></span><div><h4>Inflight Connectivity</h4><p>Stay in touch with Wi-Fi and mobile connectivity on equipped aircraft.</p></div></div>
+      <div class="exp rv"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c3 4 3 7 0 10-3-3-3-6 0-10zM4 21c0-5 4-8 8-8s8 3 8 8"/></svg></span><div><h4>Taste of Sri Lanka</h4><p>Authentic rice &amp; curry, Ceylon tea and island flavours, pre-orderable via Serendib Delights.</p></div></div>
+      <div class="exp rv"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><div><h4>Entertainment</h4><p>Movies, TV, music and games on personal touchscreens across the fleet.</p></div></div>
+      <div class="exp rv"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><div><h4>Serenediva Colombo Transit</h4><p>Turn your Colombo layover into a short island escape.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FlySmiLes & Holidays ================= -->
+<section class="block" id="flysmiles" style="padding-top:0">
+  <div class="wrap miles">
+    <div class="miles-card a rv">
+      <span class="kicker" style="color:var(--sky-2)">FlySmiLes</span>
+      <h3>Earn miles every time<br>you fly with a smile.</h3>
+      <p style="opacity:.85;max-width:340px">Collect on SriLankan and oneworld flights, redeem for award tickets, upgrades and more.</p>
+      <div class="tiers"><span>Blue</span><span>Classic</span><span>Gold</span><span>Platinum</span></div>
+      <a class="btn btn-gold" style="margin-top:24px" href="#">Join FlySmiLes</a>
+      <div class="loyalty-card">FlySmiLes<br><small style="font-weight:600;opacity:.7">GOLD · 4R 0000 0000</small></div>
+    </div>
+    <div class="miles-card b rv" id="holidays">
+      <span class="kicker">SriLankan Holidays</span>
+      <h3 style="color:var(--navy)">Flight + hotel,<br>beautifully bundled.</h3>
+      <p style="color:var(--muted);max-width:380px">Maldives resorts, Sri Lankan heritage tours, city breaks in Bangkok and Dubai — packaged with your flights and backed by the national carrier.</p>
+      <a class="btn btn-primary" style="margin-top:24px" href="#">Explore holidays</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Travel info ================= -->
+<section class="block" id="info" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="kicker">Travel information</span><h2>Before you fly</h2></div></div>
+    <div class="info-cols" id="help">
+      <div class="info-col rv"><h5>🧳 Baggage</h5><a href="#">Baggage Allowance</a><a href="#">Additional Baggage</a><a href="#">Pre-Paid Extra Baggage</a></div>
+      <div class="info-col rv"><h5>♿ Special Assistance</h5><a href="#">Special Medical Requirements</a><a href="#">MEDIF Form</a><a href="#">Travelling with Children</a></div>
+      <div class="info-col rv"><h5>🛂 General</h5><a href="#">Visa &amp; Passport</a><a href="#">Transit Accommodation</a><a href="#">Flight Delay Plan</a></div>
+      <div class="info-col rv" id="alerts"><h5>⚠️ Alerts</h5><a href="#">Fake SriLankan Mobile App Alert</a><a href="#">India Health Self-Declaration</a><a href="#">Travel Alerts &amp; Updates</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Footer ================= -->
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div id="ftBrand" style="color:#fff"></div>
+        <p style="margin-top:16px;font-size:14px;max-width:300px">The national carrier of Sri Lanka. A member of the oneworld alliance.</p>
+        <form class="subscribe" onsubmit="event.preventDefault();toast('Subscribed — thank you!')">
+          <input type="email" placeholder="Email address" required>
+          <select><option>Departure city: Colombo</option><option>London</option><option>Singapore</option><option>Dubai</option><option>Melbourne</option></select>
+          <label><input type="checkbox" required> I agree to receive promotional content from SriLankan Airlines</label>
+          <button class="btn btn-gold">Subscribe</button>
+        </form>
+        <div class="socials">
+          <a href="#" aria-label="Facebook">f</a><a href="#" aria-label="X">𝕏</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+      <div><h6>About Us</h6><a href="#">About SriLankan Airlines</a><a href="#">Awards and Accolades</a><a href="#">Right to Information Act</a><a href="#">Procurement &amp; GSA Notices</a><a href="#">Advertise with us</a><a href="#">Media Center</a><a href="#">Sri Lanka Tourism</a><a href="#">Careers</a></div>
+      <div><h6>Services</h6><a href="#">MICE</a><a href="#">Cargo</a><a href="#">Training</a><a href="#">Ground Handling</a><a href="#">SriLankan Holidays</a><a href="#">SriLankan Catering</a></div>
+      <div><h6>Direct Connect</h6><a href="#">Agent Registration</a><a href="#">Supplier Registration</a><h6 style="margin-top:22px">Help</h6><a href="#">24 Hours Contact Center</a><a href="#">FAQs</a></div>
+      <div><h6>Terms</h6><a href="#">Online Booking Terms of Use</a><a href="#">Conditions of Carriage</a><a href="#">Notices for Travel Agents</a><a href="#">Permission Center</a></div>
+    </div>
+    <div class="legal">
+      <span>© <span id="yr"></span> SriLankan Airlines Limited. All rights reserved.</span>
+      <nav><a href="#">Privacy Policy</a><a href="#">Cookie Policy</a><a href="#">Legal Notice</a></nav>
+    </div>
+    <p class="concept-note">Redesign prototype — emblem, fares and flight data are placeholders pending official brand assets and booking-engine integration.</p>
+  </div>
+</footer>
+
+<button class="sound-toggle" id="soundBtn" aria-label="Toggle sound" data-sound-icon></button>
+<div id="toast" style="position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--navy);color:#fff;padding:14px 22px;border-radius:999px;font-weight:600;box-shadow:var(--shadow);transition:.4s;z-index:200"></div>
+
+<script src="js/common.js"></script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function toast(m){const t=$('#toast');t.textContent=m;t.style.transform='translate(-50%,0)';clearTimeout(t._t);t._t=setTimeout(()=>t.style.transform='translate(-50%,120px)',2600);}
+
+/* brand + plane injection */
+$('#introBrand').innerHTML=UL.brand(true); $('#hdrBrand').innerHTML=UL.brand(false); $('#ftBrand').innerHTML=UL.brand(true);
+$('#introPlane').innerHTML=UL.planeSVG('ip'); $('#heroPlane').innerHTML=UL.planeSVG('hp');
+$('#yr').textContent=new Date().getFullYear();
+$$('[data-sound-icon]').forEach(el=>el.innerHTML=UL.soundIcon());
+$('#soundBtn').onclick=()=>UL.setMuted(!UL.muted);
+
+/* ---------- Intro sequence ---------- */
+const introSky = UL.sky($('#introSky'),{count:18,speed:1.4});
+function endIntro(){ $('#intro').classList.add('done'); document.body.style.overflow=''; setTimeout(()=>introSky.stop(),1000); sessionStorage.setItem('ul-intro','1'); }
+function runIntro(){
+  $('#introCenter').style.opacity=0; $('#introCenter').style.transform='scale(.9)';
+  const plane=$('#introPlane'), trail=$('#contrail');
+  if(!UL.muted) UL.playFlyby(3.6);
+  introSky.setSpeed(4);
+  plane.classList.add('fly');
+  trail.animate([{width:'0',opacity:1},{width:'100vw',opacity:.9},{width:'100vw',opacity:0}],{duration:4200,easing:'cubic-bezier(.45,.05,.4,1)',fill:'forwards'});
+  setTimeout(()=>{$('#introTitle').classList.add('show'); if(!UL.muted) UL.playChime();},2600);
+  setTimeout(endIntro,4700);
+}
+if(sessionStorage.getItem('ul-intro')){ $('#intro').classList.add('done'); }
+else { document.body.style.overflow='hidden'; }
+$('#boardBtn').onclick=runIntro;
+$('#skipIntro').onclick=endIntro;
+
+/* hero sky */
+UL.sky($('#sky'),{count:12,speed:.6,yMin:.55});
+
+/* header shadow */
+addEventListener('scroll',()=>$('#hdr').classList.toggle('scrolled',scrollY>10),{passive:true});
+
+/* mega menu */
+$$('#menu>li>button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const li=b.parentElement;const was=li.classList.contains('open');$$('#menu>li').forEach(l=>l.classList.remove('open'));if(!was)li.classList.add('open');}));
+document.addEventListener('click',e=>{if(!e.target.closest('#menu'))$$('#menu>li').forEach(l=>l.classList.remove('open'));});
+$('#burger').onclick=()=>$('#menu').classList.toggle('mobile-open');
+$$('[data-tab]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>selectPane(a.dataset.tab==='schedule'?'status':a.dataset.tab),50)));
+
+/* booking tabs */
+function selectPane(p){ $$('.b-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.pane===p)); $$('.b-pane').forEach(f=>f.classList.toggle('active',f.dataset.pane===p)); }
+$$('.b-tabs button').forEach(b=>b.onclick=()=>{UL.click();selectPane(b.dataset.pane)});
+
+/* trip type */
+let trip='return';
+$$('#tripType [data-trip]').forEach(c=>c.onclick=()=>{ $$('#tripType [data-trip]').forEach(x=>x.classList.remove('active')); c.classList.add('active'); trip=c.dataset.trip; $('#retField').style.opacity=trip==='oneway'?.35:1; $('#ret').disabled=trip==='oneway'; if(trip==='multi') toast('Multi-city: add up to 6 segments on the next step'); });
+$('#flexChip').onclick=e=>e.target.classList.toggle('active');
+
+/* dates */
+const d0=new Date(); d0.setDate(d0.getDate()+14); const d1=new Date(d0); d1.setDate(d1.getDate()+10);
+const iso=d=>d.toISOString().slice(0,10);
+$('#dep').value=iso(d0); $('#ret').value=iso(d1); $('#dep').min=iso(new Date()); $('#fdate').value=iso(new Date());
+
+/* airport autocomplete */
+function ac(inputId,listId,subId){
+  const inp=$('#'+inputId), list=$('#'+listId);
+  const render=q=>{q=q.toLowerCase(); const m=UL.airports.filter(a=>a.join(' ').toLowerCase().includes(q)).slice(0,8);
+    list.innerHTML=m.map(a=>`<button type="button" data-c="${a[0]}"><span>${a[1]}, ${a[2]}<br><small style="color:var(--muted)">${a[3]}</small></span><b>${a[0]}</b></button>`).join(''); list.classList.toggle('show',m.length>0);};
+  inp.addEventListener('focus',()=>{inp.select();render('')});
+  inp.addEventListener('input',()=>render(inp.value));
+  list.addEventListener('mousedown',e=>{const b=e.target.closest('button');if(!b)return;const a=UL.ap(b.dataset.c);inp.value=`${a[1]} (${a[0]})`;$('#'+subId).textContent=`${a[3]}, ${a[2]}`;list.classList.remove('show');UL.click(true);});
+  inp.addEventListener('blur',()=>setTimeout(()=>list.classList.remove('show'),150));
+}
+ac('from','fromList','fromSub'); ac('to','toList','toSub');
+$('#swap').onclick=()=>{UL.click();[$('#from').value,$('#to').value]=[$('#to').value,$('#from').value];[$('#fromSub').textContent,$('#toSub').textContent]=[$('#toSub').textContent,$('#fromSub').textContent];};
+const code=v=>(v.match(/\(([A-Z]{3})\)/)||[])[1];
+
+$('#searchForm').onsubmit=e=>{
+  e.preventDefault(); const f=code($('#from').value), t=code($('#to').value);
+  if(!f||!t) return toast('Please choose airports from the list');
+  if(f===t) return toast('Origin and destination must differ');
+  UL.click(true);
+  const q=new URLSearchParams({from:f,to:t,dep:$('#dep').value,ret:trip==='oneway'?'':$('#ret').value,pax:$('#pax').value,cabin:$('#cabin').value,trip});
+  location.href='seats.html?'+q;
+};
+
+/* flight status (demo data) */
+$('#statusForm').onsubmit=e=>{e.preventDefault();
+  const n=$('#fno').value.toUpperCase().replace(/\s/g,''); const s=['On time','Departed','Boarding','Landed'][n.length%4];
+  $('#statusOut').innerHTML=`<div style="display:flex;gap:24px;align-items:center;background:var(--mist);border-radius:16px;padding:16px 20px;flex-wrap:wrap"><b style="font-size:18px;color:var(--navy)">${n.replace('UL','UL ')}</b><span>CMB 08:40 → LHR 16:00</span><span style="background:var(--ok);color:#fff;padding:4px 12px;border-radius:999px;font-weight:700;font-size:13px">${s}</span><small style="color:var(--muted)">Demo data — connects to live flight status API</small></div>`;};
+
+/* destinations */
+const dests=[['LHR','London','11h 20m','#0b2f6e','#6aa9e9',true],['MLE','Malé','1h 25m','#0c8fb0','#9fe6f0'],['SIN','Singapore','3h 45m','#a83a5a','#f3a37d'],
+ ['DXB','Dubai','4h 40m','#c27a2c','#f6d39b'],['MEL','Melbourne','10h 05m','#24477f','#8ec4f0'],['BKK','Bangkok','3h 20m','#9b3f8e','#f0a5c9'],
+ ['NRT','Tokyo','8h 50m','#c0475a','#ffd0d6'],['SYD','Sydney','10h 30m','#0e5c8f','#7ccbf4'],['KUL','Kuala Lumpur','3h 30m','#1f6a5a','#8fdcc2'],
+ ['DOH','Doha','4h 30m','#5a2d4f','#d7a3c3'],['DEL','New Delhi','3h 30m','#b2552a','#ffc28a'],['MAA','Chennai','1h 20m','#7a3f1d','#ffb07a']];
+$('#destGrid').innerHTML=dests.map(([c,n,t,a,b,big],i)=>`
+ <a class="dest rv ${big?'big':''}" href="seats.html?from=CMB&to=${c}">
+  <div class="art" style="background:radial-gradient(120% 90% at 80% 10%,${b},${a})">
+   <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" style="position:absolute;inset:0;width:100%;height:100%;opacity:.35">
+    <circle cx="${300-i*7}" cy="${70+i*4}" r="${30+i%3*10}" fill="#fff" opacity=".5"/>
+    <path d="M0 230 Q 100 ${190+i*3} 200 220 T 400 ${210-i*2} V300 H0Z" fill="#fff" opacity=".35"/>
+    <path d="M0 260 Q 120 ${235-i} 220 255 T 400 245 V300 H0Z" fill="#071f4d" opacity=".4"/>
+   </svg>
+   <span style="position:absolute;right:16px;top:8px;font-family:Fraunces,serif;font-size:${big?120:70}px;opacity:.18;font-weight:600">${c}</span>
+  </div>
+  <div class="info"><div><span class="code">CMB → ${c}</span><h3>${n}</h3></div><div class="from">Approx. flight<b>${t}</b></div></div>
+ </a>`).join('');
+
+/* offers + VAS rails */
+const offers=[['Europe Sale','London & Frankfurt','Seasonal fares to Europe from Colombo.','135deg,#0b2f6e,#3fa3ea'],['Island Hop','Maldives Getaway','Quick escapes to Malé, 1h 25m away.','135deg,#0c8fb0,#8fe3ee'],
+ ['Students','Study Abroad Fares','Extra baggage and flexible changes for students.','135deg,#3b2a86,#8f86ee'],['Family','Fly Together','Special fares for families travelling with children.','135deg,#b2552a,#ffc28a'],
+ ['Business','Bid for Business','Name your price for an upgrade to Business Class.','135deg,#071f4d,#1659b8'],['Rail & Fly','Rail and Fly','Combine rail and air travel on one ticket.','135deg,#1f6a5a,#8fdcc2']];
+$('#offerRail').innerHTML=offers.map(([tag,h,p,g])=>`<div class="card"><div class="top" style="background:linear-gradient(${g})"><span class="tag">${tag}</span><svg width="70" height="70" viewBox="0 0 24 24" fill="#fff" opacity=".85"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div><div class="bd"><h4>${h}</h4><p>${p}</p><a class="lnk" href="#book">Find out more →</a></div></div>`).join('');
+const vas=[['Neighbour Free Seats','Buy the seat next to you for extra space.'],['Extra Legroom Seats','Stretch out in exit and bulkhead rows.'],['Advanced Seat Reservation','Choose your seat in our 3D cabin.'],['Pre-Paid Extra Baggage','Save when you add bags online.'],['Pre-Order DutyFree','Shop before you fly, collect on board.'],['Celebrate On-board','Birthdays, honeymoons and anniversaries.'],['Serendib Delights','Pre-order your favourite meal.'],['Travel Insurance','Cover for every journey.']];
+$('#vasRail').innerHTML=vas.map(([h,p],i)=>`<div class="card"><div class="top" style="background:linear-gradient(135deg,${['#eaf6ff','#dff0ff','#e9f3ff','#f0f8ff'][i%4]},#bfe3fb);color:var(--navy)"><span class="tag" style="background:#fff;color:var(--ocean)">Add-on</span><b style="font-family:Fraunces,serif;font-size:56px;font-weight:500;opacity:.25">0${i+1}</b></div><div class="bd"><h4>${h}</h4><p>${p}</p><a class="lnk" href="${i===2||i===0||i===1?'seats.html':'#book'}">${i<3?'Choose in 3D →':'Add to booking →'}</a></div></div>`).join('');
+$$('[data-rail]').forEach(b=>b.onclick=()=>$('#offerRail').scrollBy({left:+b.dataset.rail*340,behavior:'smooth'}));
+
+/* mini cabin illustration (top-down roofless) */
+(function(){
+  let s='<svg viewBox="0 0 800 500"><defs><linearGradient id="fz" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#cfe6fb" stop-opacity=".95"/></linearGradient></defs>';
+  s+='<path d="M60 250 C 60 180 140 160 220 160 L700 160 C 750 160 780 200 780 250 C 780 300 750 340 700 340 L220 340 C 140 340 60 320 60 250Z" fill="url(#fz)"/>';
+  s+='<path d="M390 160 L470 30 L520 30 L500 160Z M390 340 L470 470 L520 470 L500 340Z" fill="#cfe6fb" opacity=".6"/>';
+  for(let r=0;r<5;r++)for(const y of [190,235,265,310]){ s+=`<rect x="${170+r*38}" y="${y-12}" width="28" height="24" rx="6" fill="#0b2f6e"/>`; }
+  for(let r=0;r<16;r++)for(const y of [185,200,230,243,256,269,300,315]){ const taken=(r*7+y)%5===0; s+=`<rect class="ms" x="${380+r*22}" y="${y-6}" width="16" height="11" rx="3" fill="${taken?'#9fb2c8':'#3fa3ea'}"/>`; }
+  s+='<rect x="508" y="195" width="16" height="11" rx="3" fill="#e8a23a"><animate attributeName="opacity" values="1;.3;1" dur="1.4s" repeatCount="indefinite"/></rect>';
+  s+='<g transform="translate(540 120)"><rect width="150" height="44" rx="12" fill="#fff"/><text x="14" y="28" font-family="Manrope" font-weight="800" font-size="16" fill="#071f4d">Seat 23A · Window</text></g></svg>';
+  $('#miniCabin').innerHTML=s;
+})();
+
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; e.target.classList.add('in');
+  const c=e.target.querySelector('[data-count]'); if(c){const n=+c.dataset.count;let i=0;const st=setInterval(()=>{i+=Math.ceil(n/40);if(i>=n){i=n;clearInterval(st)}c.textContent=i+(n===1?'':'+');},30);}
+  io.unobserve(e.target);}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
