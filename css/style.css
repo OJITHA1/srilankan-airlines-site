@@ -19,6 +19,10 @@ img{max-width:100%;display:block}
 /* ---------- Brand mark (original placeholder; swap with official logo asset) ---------- */
 .brand{display:flex;align-items:center;gap:12px}
 .brand-mark{width:42px;height:42px;flex:none}
+.brand-logo{display:none;height:46px;width:auto}
+.brand.has-logo .brand-logo{display:block}
+.brand.has-logo .brand-mark,.brand.has-logo .brand-text{display:none}
+.intro-center .brand-logo{height:80px}
 .brand-text{line-height:1}
 .brand-text b{display:block;font-family:var(--f-disp);font-weight:600;font-size:21px;letter-spacing:.2px}
 .brand-text small{font-size:10.5px;letter-spacing:3.2px;text-transform:uppercase;opacity:.75}

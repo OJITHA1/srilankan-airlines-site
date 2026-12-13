@@ -12,7 +12,10 @@ UL.brandMark = (light) => `
   <path d="M8 40 C 22 30, 38 28, 58 34 C 44 34, 30 38, 18 48 Z" fill="${light?'#071f4d':'#ffffff'}" opacity=".95"/>
   <path d="M14 48 C 26 42, 40 41, 54 44" stroke="${light?'#071f4d':'#ffffff'}" stroke-width="2.2" fill="none" opacity=".6" stroke-linecap="round"/>
 </svg>`;
-UL.brand = (light) => `<a href="index.html" class="brand" aria-label="SriLankan Airlines home">${UL.brandMark(light)}<span class="brand-text"><b>SriLankan</b><small>Airlines</small></span></a>`;
+/* Official logo: put the airline-supplied files in assets/ (logo.png for light backgrounds, logo-white.png for dark).
+   When the file exists it replaces the placeholder automatically. */
+UL.LOGO = { light:'assets/logo.png', dark:'assets/logo-white.png' };
+UL.brand = (light) => `<a href="index.html" class="brand" aria-label="SriLankan Airlines home"><img class="brand-logo" src="${light?UL.LOGO.dark:UL.LOGO.light}" alt="SriLankan Airlines" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()">${UL.brandMark(light)}<span class="brand-text"><b>SriLankan</b><small>Airlines</small></span></a>`;
 
 /* Side-view airliner, nose pointing LEFT (flies right → left). Original illustration. */
 UL.planeSVG = (id='p') => `
