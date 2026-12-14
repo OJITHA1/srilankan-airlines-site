@@ -1,6 +1,10 @@
 /* Shared: brand mark, airliner SVG, sky/cloud canvas, synthesized jet + chime audio */
 (function(){
 const UL = window.UL = {};
+/* HTML-escape any value before it is placed in markup */
+UL.esc = v => String(v ?? '').replace(/[&<>"'`=\/]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;','=':'&#61;','/':'&#47;'}[c]));
+UL.isCode = v => typeof v === 'string' && /^[A-Z]{3}$/.test(v);
+UL.isISODate = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(new Date(v + 'T00:00'));
 
 /* Original placeholder emblem (sun over wing). Replace with the official logo asset. */
 UL.brandMark = (light) => `
@@ -15,7 +19,10 @@ UL.brandMark = (light) => `
 /* Official logo: put the airline-supplied files in assets/ (logo.png for light backgrounds, logo-white.png for dark).
    When the file exists it replaces the placeholder automatically. */
 UL.LOGO = { light:'assets/logo.png', dark:'assets/logo-white.png' };
-UL.brand = (light) => `<a href="index.html" class="brand" aria-label="SriLankan Airlines home"><img class="brand-logo" src="${light?UL.LOGO.dark:UL.LOGO.light}" alt="SriLankan Airlines" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()">${UL.brandMark(light)}<span class="brand-text"><b>SriLankan</b><small>Airlines</small></span></a>`;
+UL.brand = (light) => `<a href="index.html" class="brand" aria-label="SriLankan Airlines home"><img class="brand-logo" src="${light?UL.LOGO.dark:UL.LOGO.light}" alt="SriLankan Airlines">${UL.brandMark(light)}<span class="brand-text"><b>SriLankan</b><small>Airlines</small></span></a>`;
+/* official logo files swap in automatically when present (no inline handlers → CSP-safe) */
+UL.mountBrand = (el, light) => { el.innerHTML = UL.brand(light); const img = el.querySelector('.brand-logo');
+  img.addEventListener('load', () => img.parentNode.classList.add('has-logo')); img.addEventListener('error', () => img.remove()); };
 
 /* Side-view airliner, nose pointing LEFT (flies right → left). Original illustration. */
 UL.planeSVG = (id='p') => `
@@ -103,7 +110,8 @@ UL.sky = function(canvas, opts={}){
 
 /* ---------- Synthesized audio (no external files) ---------- */
 let ac=null, master=null;
-UL.muted = localStorage.getItem('ul-muted')==='1';
+const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
+UL.muted = store.get('ul-muted')==='1';
 function ctx(){
   if(!ac){ ac=new (window.AudioContext||window.webkitAudioContext)(); master=ac.createGain(); master.gain.value=UL.muted?0:0.9; master.connect(ac.destination); }
   if(ac.state==='suspended') ac.resume();
@@ -167,7 +175,7 @@ UL.cabinHum = function(on){
     n.connect(lp).connect(g).connect(master); n.start(); hum={n,g};
   } else if(!on && hum){ const a=ctx(); hum.g.gain.linearRampToValueAtTime(0,a.currentTime+0.6); const h=hum; setTimeout(()=>h.n.stop(),700); hum=null; }
 };
-UL.setMuted = function(m){ UL.muted=m; localStorage.setItem('ul-muted',m?'1':'0'); if(master) master.gain.value=m?0:0.9; document.querySelectorAll('[data-sound-icon]').forEach(el=>el.innerHTML=UL.soundIcon()); };
+UL.setMuted = function(m){ UL.muted=m; store.set('ul-muted',m?'1':'0'); if(master) master.gain.value=m?0:0.9; document.querySelectorAll('[data-sound-icon]').forEach(el=>el.innerHTML=UL.soundIcon()); };
 UL.soundIcon = () => UL.muted
   ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6M17 9l6 6"/></svg>'
   : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';

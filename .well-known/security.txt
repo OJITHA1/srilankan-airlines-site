@@ -1,0 +1,5 @@
+# Replace with the airline's official security contact before going live
+Contact: mailto:security@example.com
+Expires: 2027-12-31T23:59:00.000Z
+Preferred-Languages: en, si, ta
+Policy: https://example.com/security-policy
